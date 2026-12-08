@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Two Trip! | Kompas.com</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <main class="quiz">
+    <article class="quiz-scene quiz-scene--welcome" aria-labelledby="welcome-title">
+      <img class="brand-logo" src="assets/img/kompascom-logo.png"
+        alt="Kompas.com — Jernih Melihat Dunia">
+      <h1 class="scene-title" id="welcome-title">
+        <img src="assets/img/one-two-trip-logo.png" alt="One Two Trip!">
+      </h1>
+      <p class="scene-description">Pilih Tujuan,<br>Wujudkan Liburan!</p>
+      <button class="button" type="button" aria-controls="destination-scene" data-open-scene>
+        Liburan di sini!
+      </button>
+    </article>
+
+    <article class="quiz-scene quiz-scene--textured quiz-scene--destination" id="destination-scene"
+      aria-labelledby="destination-title" hidden>
+      <img class="brand-logo" src="assets/img/kompascom-logo.png"
+        alt="Kompas.com — Jernih Melihat Dunia">
+      <h2 class="scene-title" id="destination-title" tabindex="-1">Mau liburan ke mana?</h2>
+
+      <div class="carousel" role="group" aria-label="Pilihan destinasi">
+        <div class="carousel__frame" id="destination-cards">
+          <img class="carousel__slide" src="assets/img/quiz-yogyakarta.jpg" alt="Yogyakarta">
+          <img class="carousel__slide" src="assets/img/quiz-bali.jpg" alt="Bali" hidden>
+          <img class="carousel__slide" src="assets/img/quiz-jakarta.jpg" alt="Jakarta" hidden>
+          <img class="carousel__slide" src="assets/img/quiz-bandung.jpg" alt="Bandung" hidden>
+          <img class="carousel__border" src="assets/img/quiz-frame.png" alt="">
+        </div>
+        <button class="carousel__arrow carousel__arrow--previous" type="button"
+          aria-label="Destinasi sebelumnya" aria-controls="destination-cards" data-step="-1">
+          <img src="assets/img/arrow.svg" alt="">
+        </button>
+        <button class="carousel__arrow carousel__arrow--next" type="button"
+          aria-label="Destinasi berikutnya" aria-controls="destination-cards" data-step="1">
+          <img src="assets/img/arrow.svg" alt="">
+        </button>
+        <button class="button carousel__select" type="button"
+          aria-controls="companion-scene" data-open-scene>Pilih kota</button>
+        <p class="visually-hidden" role="status">Yogyakarta, 1 dari 4</p>
+      </div>
+
+      <div class="scene-decoration" aria-hidden="true">
+        <img class="scene-decoration__image scene-decoration__image--star-top" src="assets/img/star-2.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--star-bottom" src="assets/img/star.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--confetti" src="assets/img/confetti.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--tree" src="assets/img/tree.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--trumpet" src="assets/img/trumpet.png" alt="">
+      </div>
+    </article>
+
+    <article class="quiz-scene quiz-scene--textured quiz-scene--question" id="companion-scene"
+      aria-labelledby="companion-title" data-next-scene="preference-scene" hidden>
+      <img class="brand-logo" src="assets/img/kompascom-logo.png"
+        alt="Kompas.com — Jernih Melihat Dunia">
+
+      <div class="question">
+        <img class="question__logo" src="assets/img/one-two-trip-logo.png" alt="One Two Trip!">
+        <h2 class="scene-title" id="companion-title" tabindex="-1">Siapa partner<br>liburanmu?</h2>
+
+        <div class="answer-list" role="radiogroup" aria-labelledby="companion-title">
+          <label class="answer-option answer-option--family">
+            <input class="visually-hidden" type="radio" name="travel-companion" value="keluarga">
+            <img class="answer-option__image" src="assets/img/quiz-keluarga.png" alt="">
+            <span>Quality time bareng keluarga</span>
+          </label>
+          <label class="answer-option answer-option--friends">
+            <input class="visually-hidden" type="radio" name="travel-companion" value="bestie">
+            <img class="answer-option__image" src="assets/img/quiz-bestie.png" alt="">
+            <span>Bareng bestie biar<br>gak hanya wacana</span>
+          </label>
+          <label class="answer-option answer-option--solo">
+            <input class="visually-hidden" type="radio" name="travel-companion" value="solo">
+            <img class="answer-option__image" src="assets/img/quiz-solo.png" alt="">
+            <span>Me time habiskan jatah cuti tahun ini</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="scene-decoration" aria-hidden="true">
+        <img class="scene-decoration__image scene-decoration__image--confetti" src="assets/img/confetti.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--star-top" src="assets/img/star-2.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--star-bottom" src="assets/img/star.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--trumpet" src="assets/img/trumpet.png" alt="">
+      </div>
+    </article>
+
+    <article class="quiz-scene quiz-scene--textured quiz-scene--question" id="preference-scene"
+      aria-labelledby="preference-title" data-next-scene="budget-scene" hidden>
+      <img class="brand-logo" src="assets/img/kompascom-logo.png"
+        alt="Kompas.com — Jernih Melihat Dunia">
+
+      <div class="question question--long-title">
+        <img class="question__logo" src="assets/img/one-two-trip-logo.png" alt="One Two Trip!">
+        <h2 class="scene-title" id="preference-title" tabindex="-1">
+          Apa yang paling<br>kamu cari dari<br>liburan?
+        </h2>
+
+        <div class="answer-list" role="radiogroup" aria-labelledby="preference-title">
+          <label class="answer-option answer-option--hidden-gem">
+            <input class="visually-hidden" type="radio" name="travel-preference" value="hidden-gem">
+            <img class="answer-option__image" src="assets/img/quiz-hidden-gem.png" alt="">
+            <span>Berburu tempat-<br>tempat hidden gem</span>
+          </label>
+          <label class="answer-option answer-option--photo">
+            <input class="visually-hidden" type="radio" name="travel-preference" value="instagramable">
+            <img class="answer-option__image" src="assets/img/quiz-instagramable.png" alt="">
+            <span>Spot foto yang<br>Instagramable</span>
+          </label>
+          <label class="answer-option">
+            <input class="visually-hidden" type="radio" name="travel-preference" value="kuliner">
+            <img class="answer-option__image" src="assets/img/quiz-hunting-makan.png" alt="">
+            <span>Hunting makanan<br>enak</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="scene-decoration" aria-hidden="true">
+        <img class="scene-decoration__image scene-decoration__image--confetti" src="assets/img/confetti.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--star-top" src="assets/img/star-2.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--star-bottom" src="assets/img/star.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--trumpet" src="assets/img/trumpet.png" alt="">
+      </div>
+    </article>
+
+    <article class="quiz-scene quiz-scene--textured quiz-scene--question" id="budget-scene"
+      aria-labelledby="budget-title" data-next-scene="result-scene" hidden>
+      <img class="brand-logo" src="assets/img/kompascom-logo.png"
+        alt="Kompas.com — Jernih Melihat Dunia">
+
+      <div class="question">
+        <img class="question__logo" src="assets/img/one-two-trip-logo.png" alt="One Two Trip!">
+        <h2 class="scene-title" id="budget-title" tabindex="-1">Sudah siapin<br>budget berapa?</h2>
+
+        <div class="answer-list" role="radiogroup" aria-labelledby="budget-title">
+          <label class="answer-option answer-option--budget-low">
+            <input class="visually-hidden" type="radio" name="travel-budget" value="under-1jt">
+            <img class="answer-option__image" src="assets/img/quiz-under-1jt.png" alt="">
+            <span>di bawah Rp1.000.000</span>
+          </label>
+          <label class="answer-option answer-option--budget-mid">
+            <input class="visually-hidden" type="radio" name="travel-budget" value="1sd3jt">
+            <img class="answer-option__image" src="assets/img/quiz-1sd3jt.png" alt="">
+            <span>Rp1.000.000 -<br>Rp3.000.000</span>
+          </label>
+          <label class="answer-option answer-option--budget-high">
+            <input class="visually-hidden" type="radio" name="travel-budget" value="above-3jt">
+            <img class="answer-option__image" src="assets/img/quiz-above-3jt.png" alt="">
+            <span>di atas Rp3.000.000</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="scene-decoration" aria-hidden="true">
+        <img class="scene-decoration__image scene-decoration__image--confetti" src="assets/img/confetti.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--star-top" src="assets/img/star-2.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--star-bottom" src="assets/img/star.png" alt="">
+        <img class="scene-decoration__image scene-decoration__image--trumpet" src="assets/img/trumpet.png" alt="">
+      </div>
+    </article>
+
+    <article class="quiz-scene quiz-scene--result" id="result-scene" aria-labelledby="result-title" hidden>
+      <div class="result-scroll" role="region" aria-label="Hasil dan rekomendasi liburan" tabindex="0">
+        <div class="result-content">
+          <header class="result-header">
+            <img class="result-header__brand" src="assets/img/kompascom-logo-color.svg"
+              alt="Kompas.com — Jernih Melihat Dunia">
+            <img class="result-header__logo" src="assets/img/one-two-trip-logo-2.png" width="52" height="56"
+              alt="One Two Trip!">
+            <h2 id="result-title" tabindex="-1">Luangkan waktu dan ajak keluargamu liburan ke Yogyakarta!</h2>
+            <img class="result-header__confetti result-header__confetti--left" src="assets/img/confetti.png" alt="">
+            <img class="result-header__confetti result-header__confetti--right" src="assets/img/confett2.png" alt="">
+            <img class="result-header__destination" src="assets/img/result-yogyakarta.png" alt="">
+          </header>
+
+          <section class="result-recommendations" aria-label="Rekomendasi tempat wisata">
+            <div class="result-recommendation">
+              <img class="result-recommendation__photo" src="assets/img/rec-yogya-1.jpg" alt="">
+              <div>
+                <h3>Taman Sari</h3>
+                <p>Arsitektur dan sejarah kompleks kerajaan</p>
+              </div>
+            </div>
+            <div class="result-recommendation">
+              <img class="result-recommendation__photo" src="assets/img/rec-yogya-2.jpg" alt="">
+              <div>
+                <h3>Kota Gede</h3>
+                <p>Jelajah gang heritage dan kuliner lokal</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="result-share" aria-labelledby="result-share-title">
+            <h3 id="result-share-title">Spill dan bagikan rencana liburanmu!</h3>
+            <div class="result-share__actions">
+              <a data-share="whatsapp" aria-label="Bagikan lewat WhatsApp" target="_blank" rel="noopener noreferrer">
+                <img src="assets/img/whatsapp.svg" alt="">
+              </a>
+              <a data-share="x" aria-label="Bagikan lewat X" target="_blank" rel="noopener noreferrer">
+                <img src="assets/img/x.svg" alt="">
+              </a>
+              <a data-share="facebook" aria-label="Bagikan lewat Facebook" target="_blank" rel="noopener noreferrer">
+                <img src="assets/img/facebook.svg" alt="">
+              </a>
+              <button class="result-share__instagram" type="button" aria-label="Bagikan ke Instagram" aria-haspopup="dialog" aria-controls="instagram-share">
+                <img src="assets/img/instagram.svg" alt="">
+              </button>
+            </div>
+            <dialog id="instagram-share" aria-labelledby="instagram-share-title">
+              <h3 id="instagram-share-title">Bagikan ke Instagram</h3>
+              <div class="instagram-options" role="group" aria-label="Tujuan berbagi">
+                <button type="button" data-instagram="Story">Story</button>
+                <button type="button" data-instagram="Post">Post</button>
+                <button type="button" data-instagram="DM">DM</button>
+              </div>
+              <p role="status">Pilih tujuan berbagi.</p>
+              <div class="instagram-manual" hidden>
+                <a class="instagram-download" download>Unduh gambar destinasi</a>
+                <textarea aria-label="Pesan untuk DM" readonly hidden></textarea>
+                <a class="instagram-open" target="_blank" rel="noopener noreferrer">Buka Instagram</a>
+              </div>
+              <form method="dialog"><button>Tutup</button></form>
+            </dialog>
+          </section>
+
+          <section class="result-articles" aria-labelledby="result-articles-title">
+            <h3 id="result-articles-title">Cari tahu tentang Yogyakarta lebih lanjut</h3>
+            <ul class="result-articles__list">
+              <li class="result-article">
+                <img src="assets/img/artikel.jpg" width="100" height="100" alt="">
+                <div class="result-article__body">
+                  <h4>Reformasi Birokrasi: Pemerintah Segera Implementasikan Sistem Pelayanan Publik Digital</h4>
+                  <p>Nama Kanal</p>
+                  <time datetime="2024-11-24">24 November 2024</time>
+                </div>
+              </li>
+              <li class="result-article">
+                <img src="assets/img/artikel.jpg" width="100" height="100" alt="">
+                <div class="result-article__body">
+                  <h4>Reformasi Birokrasi: Pemerintah Segera Implementasikan Sistem Pelayanan Publik Digital</h4>
+                  <p>Nama Kanal</p>
+                  <time datetime="2024-11-24">24 November 2024</time>
+                </div>
+              </li>
+              <li class="result-article">
+                <img src="assets/img/artikel.jpg" width="100" height="100" alt="">
+                <div class="result-article__body">
+                  <h4>Reformasi Birokrasi: Pemerintah Segera Implementasikan Sistem Pelayanan Publik Digital</h4>
+                  <p>Nama Kanal</p>
+                  <time datetime="2024-11-24">24 November 2024</time>
+                </div>
+              </li>
+            </ul>
+            <a class="result-articles__more" target="_blank" rel="noopener noreferrer">
+              Lihat Semua <img src="assets/img/arrow-artikel.svg" alt="">
+            </a>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
