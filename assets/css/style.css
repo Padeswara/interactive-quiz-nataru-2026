@@ -531,6 +531,11 @@ body {
   width: 137.7px;
 }
 
+.result-header__destination[src$="/result-bandung.png"] {
+  top: 170px;
+  width: 180px;
+}
+
 .result-recommendations {
   display: grid;
   gap: 13px;
