@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>One Two Trip! | Kompas.com</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/destinations.js" defer></script>
+  <script src="assets/js/quiz-result.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -29,10 +31,10 @@
 
       <div class="carousel" role="group" aria-label="Pilihan destinasi">
         <div class="carousel__frame" id="destination-cards">
-          <img class="carousel__slide" src="assets/img/quiz-yogyakarta.jpg" alt="Yogyakarta">
-          <img class="carousel__slide" src="assets/img/quiz-bali.jpg" alt="Bali" hidden>
-          <img class="carousel__slide" src="assets/img/quiz-jakarta.jpg" alt="Jakarta" hidden>
-          <img class="carousel__slide" src="assets/img/quiz-bandung.jpg" alt="Bandung" hidden>
+          <img class="carousel__slide" src="assets/img/quiz-yogyakarta.jpg" alt="Yogyakarta" data-code="YOG">
+          <img class="carousel__slide" src="assets/img/quiz-bali.jpg" alt="Bali" data-code="BAL" hidden>
+          <img class="carousel__slide" src="assets/img/quiz-jakarta.jpg" alt="Jakarta" data-code="JKT" hidden>
+          <img class="carousel__slide" src="assets/img/quiz-bandung.jpg" alt="Bandung" data-code="BDG" hidden>
           <img class="carousel__border" src="assets/img/quiz-frame.png" alt="">
         </div>
         <button class="carousel__arrow carousel__arrow--previous" type="button"
@@ -68,17 +70,17 @@
 
         <div class="answer-list" role="radiogroup" aria-labelledby="companion-title">
           <label class="answer-option answer-option--family">
-            <input class="visually-hidden" type="radio" name="travel-companion" value="keluarga">
+            <input class="visually-hidden" type="radio" name="travel-companion" value="keluarga" data-code="KEL">
             <img class="answer-option__image" src="assets/img/quiz-keluarga.png" alt="">
             <span>Quality time bareng keluarga</span>
           </label>
           <label class="answer-option answer-option--friends">
-            <input class="visually-hidden" type="radio" name="travel-companion" value="bestie">
+            <input class="visually-hidden" type="radio" name="travel-companion" value="bestie" data-code="TEM">
             <img class="answer-option__image" src="assets/img/quiz-bestie.png" alt="">
             <span>Bareng bestie biar<br>gak hanya wacana</span>
           </label>
           <label class="answer-option answer-option--solo">
-            <input class="visually-hidden" type="radio" name="travel-companion" value="solo">
+            <input class="visually-hidden" type="radio" name="travel-companion" value="solo" data-code="SOL">
             <img class="answer-option__image" src="assets/img/quiz-solo.png" alt="">
             <span>Me time habiskan jatah cuti tahun ini</span>
           </label>
@@ -106,17 +108,17 @@
 
         <div class="answer-list" role="radiogroup" aria-labelledby="preference-title">
           <label class="answer-option answer-option--hidden-gem">
-            <input class="visually-hidden" type="radio" name="travel-preference" value="hidden-gem">
+            <input class="visually-hidden" type="radio" name="travel-preference" value="hidden-gem" data-code="EKS">
             <img class="answer-option__image" src="assets/img/quiz-hidden-gem.png" alt="">
             <span>Berburu tempat-<br>tempat hidden gem</span>
           </label>
           <label class="answer-option answer-option--photo">
-            <input class="visually-hidden" type="radio" name="travel-preference" value="instagramable">
+            <input class="visually-hidden" type="radio" name="travel-preference" value="instagramable" data-code="REK">
             <img class="answer-option__image" src="assets/img/quiz-instagramable.png" alt="">
             <span>Spot foto yang<br>Instagramable</span>
           </label>
           <label class="answer-option">
-            <input class="visually-hidden" type="radio" name="travel-preference" value="kuliner">
+            <input class="visually-hidden" type="radio" name="travel-preference" value="kuliner" data-code="KUL">
             <img class="answer-option__image" src="assets/img/quiz-hunting-makan.png" alt="">
             <span>Hunting makanan<br>enak</span>
           </label>
@@ -142,17 +144,17 @@
 
         <div class="answer-list" role="radiogroup" aria-labelledby="budget-title">
           <label class="answer-option answer-option--budget-low">
-            <input class="visually-hidden" type="radio" name="travel-budget" value="under-1jt">
+            <input class="visually-hidden" type="radio" name="travel-budget" value="under-1jt" data-code="HEM">
             <img class="answer-option__image" src="assets/img/quiz-under-1jt.png" alt="">
             <span>di bawah Rp1.000.000</span>
           </label>
           <label class="answer-option answer-option--budget-mid">
-            <input class="visually-hidden" type="radio" name="travel-budget" value="1sd3jt">
+            <input class="visually-hidden" type="radio" name="travel-budget" value="1sd3jt" data-code="MOD">
             <img class="answer-option__image" src="assets/img/quiz-1sd3jt.png" alt="">
             <span>Rp1.000.000 -<br>Rp3.000.000</span>
           </label>
           <label class="answer-option answer-option--budget-high">
-            <input class="visually-hidden" type="radio" name="travel-budget" value="above-3jt">
+            <input class="visually-hidden" type="radio" name="travel-budget" value="above-3jt" data-code="PRE">
             <img class="answer-option__image" src="assets/img/quiz-above-3jt.png" alt="">
             <span>di atas Rp3.000.000</span>
           </label>
@@ -181,22 +183,7 @@
             <img class="result-header__destination" src="assets/img/result-yogyakarta.png" alt="">
           </header>
 
-          <section class="result-recommendations" aria-label="Rekomendasi tempat wisata">
-            <div class="result-recommendation">
-              <img class="result-recommendation__photo" src="assets/img/rec-yogya-1.jpg" alt="">
-              <div>
-                <h3>Taman Sari</h3>
-                <p>Arsitektur dan sejarah kompleks kerajaan</p>
-              </div>
-            </div>
-            <div class="result-recommendation">
-              <img class="result-recommendation__photo" src="assets/img/rec-yogya-2.jpg" alt="">
-              <div>
-                <h3>Kota Gede</h3>
-                <p>Jelajah gang heritage dan kuliner lokal</p>
-              </div>
-            </div>
-          </section>
+          <section class="result-recommendations" aria-label="Rekomendasi tempat wisata"></section>
 
           <section class="result-share" aria-labelledby="result-share-title">
             <h3 id="result-share-title">Spill dan bagikan rencana liburanmu!</h3>
@@ -233,35 +220,7 @@
 
           <section class="result-articles" aria-labelledby="result-articles-title">
             <h3 id="result-articles-title">Cari tahu tentang Yogyakarta lebih lanjut</h3>
-            <ul class="result-articles__list">
-              <li class="result-article">
-                <img src="assets/img/artikel.jpg" width="100" height="100" alt="">
-                <div class="result-article__body">
-                  <h4>Reformasi Birokrasi: Pemerintah Segera Implementasikan Sistem Pelayanan Publik Digital</h4>
-                  <p>Nama Kanal</p>
-                  <time datetime="2024-11-24">24 November 2024</time>
-                </div>
-              </li>
-              <li class="result-article">
-                <img src="assets/img/artikel.jpg" width="100" height="100" alt="">
-                <div class="result-article__body">
-                  <h4>Reformasi Birokrasi: Pemerintah Segera Implementasikan Sistem Pelayanan Publik Digital</h4>
-                  <p>Nama Kanal</p>
-                  <time datetime="2024-11-24">24 November 2024</time>
-                </div>
-              </li>
-              <li class="result-article">
-                <img src="assets/img/artikel.jpg" width="100" height="100" alt="">
-                <div class="result-article__body">
-                  <h4>Reformasi Birokrasi: Pemerintah Segera Implementasikan Sistem Pelayanan Publik Digital</h4>
-                  <p>Nama Kanal</p>
-                  <time datetime="2024-11-24">24 November 2024</time>
-                </div>
-              </li>
-            </ul>
-            <a class="result-articles__more" target="_blank" rel="noopener noreferrer">
-              Lihat Semua <img src="assets/img/arrow-artikel.svg" alt="">
-            </a>
+            <ul class="result-articles__list"></ul>
           </section>
         </div>
       </div>

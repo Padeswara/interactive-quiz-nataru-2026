@@ -73,25 +73,82 @@ const instagramDownload = instagramDialog.querySelector(".instagram-download");
 let instagramFile;
 let shareMessage = "";
 
+function appendPlacePhoto(container, place) {
+  if (!place.image) return;
+  const photo = document.createElement("img");
+  photo.src = "assets/img/img-artikel/" + place.image;
+  photo.alt = "";
+  photo.width = photo.height = 100;
+  photo.className = "result-recommendation__photo";
+  container.append(photo);
+}
+
+function showRecommendations(places) {
+  const recommendations = resultScene.querySelector(".result-recommendations");
+  recommendations.replaceChildren();
+  for (const place of places) {
+    const card = document.createElement("div");
+    card.className = "result-recommendation";
+    const details = document.createElement("div");
+    const name = document.createElement("h3");
+    name.textContent = place.name;
+    const description = document.createElement("p");
+    description.textContent = place.description;
+    details.append(name, description);
+    appendPlacePhoto(card, place);
+    card.append(details);
+    recommendations.append(card);
+  }
+}
+
+const articleDateFormat = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta",
+});
+
+function showArticles(cityArticles) {
+  const articles = resultScene.querySelector(".result-articles__list");
+  articles.replaceChildren();
+  for (const place of cityArticles) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.className = "result-article";
+    link.href = place.article;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    appendPlacePhoto(link, place);
+    const body = document.createElement("div");
+    body.className = "result-article__body";
+    const label = document.createElement("h4");
+    label.textContent = place.articleTitle;
+    const source = document.createElement("p");
+    source.textContent = place.articleChannel;
+    const date = document.createElement("time");
+    date.dateTime = place.publishedAt;
+    date.textContent = articleDateFormat.format(new Date(place.publishedAt));
+    body.append(label, source, date);
+    link.append(body);
+    item.append(link);
+    articles.append(item);
+  }
+}
+
 function renderResult() {
   const city = selectedDestination.alt;
-  const isYogyakarta = city === "Yogyakarta";
-  const companion = quiz.querySelector('input[name="travel-companion"]:checked').value;
-  const messages = {
-    keluarga: `Luangkan waktu dan ajak keluargamu liburan ke ${city}!`,
-    bestie: `Ajak bestie-mu liburan bareng ke ${city}!`,
-    solo: `Luangkan waktu untuk me time dan liburan ke ${city}!`,
-  };
-  const title = messages[companion];
+  const answerCode = name => quiz.querySelector(`input[name="travel-${name}"]:checked`).dataset.code;
+  const { title, places, cityArticles } = getQuizResult({
+    city,
+    cityCode: selectedDestination.dataset.code,
+    companion: answerCode("companion"),
+    preference: answerCode("preference"),
+    budget: answerCode("budget"),
+  });
   document.getElementById("result-title").textContent = title;
   document.getElementById("result-articles-title").textContent = `Cari tahu tentang ${city} lebih lanjut`;
 
   const destinationImage = resultScene.querySelector(".result-header__destination");
   destinationImage.src = `assets/img/result-${city.toLowerCase()}.png`;
-  resultScene.querySelector(".result-recommendations").hidden = !isYogyakarta;
-  resultScene.querySelector(".result-articles__list").hidden = !isYogyakarta;
-  resultScene.querySelector(".result-articles__more").href =
-    `https://search.kompas.com/search/?q=${encodeURIComponent(`Wisata ${city}`)}`;
+  showRecommendations(places);
+  showArticles(cityArticles);
 
   const pageUrl = location.protocol === "file:" ? "" : location.href;
   shareMessage = pageUrl ? `${title} ${pageUrl}` : title;
