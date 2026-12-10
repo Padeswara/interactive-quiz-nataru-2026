@@ -95,6 +95,16 @@ function showRecommendations(places) {
     const description = document.createElement("p");
     description.textContent = place.description;
     details.append(name, description);
+    if (place.mapsUrl) {
+      const mapsLink = document.createElement("a");
+      mapsLink.className = "result-recommendation__maps";
+      mapsLink.href = place.mapsUrl;
+      mapsLink.target = "_blank";
+      mapsLink.rel = "noopener noreferrer";
+      mapsLink.textContent = "Buka Google Maps";
+      mapsLink.setAttribute("aria-label", `Buka Google Maps untuk ${place.name}`);
+      details.append(mapsLink);
+    }
     appendPlacePhoto(card, place);
     card.append(details);
     recommendations.append(card);
