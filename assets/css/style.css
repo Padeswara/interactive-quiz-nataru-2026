@@ -13,6 +13,35 @@ body {
   font-family: Inter, Arial, sans-serif;
 }
 
+@media (width > 767px) and (height > 500px), (width > 767px) and (pointer: fine) {
+  body {
+    isolation: isolate;
+  }
+
+  body::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      url("../img/star.png") 10% 11% / clamp(28px, 3vw, 54px) auto no-repeat,
+      url("../img/star-2.png") 25% 29% / clamp(40px, 5vw, 80px) auto no-repeat,
+      url("../img/star-2.png") 82% 10% / clamp(34px, 4vw, 68px) auto no-repeat,
+      url("../img/star.png") 13% 62% / clamp(36px, 4vw, 64px) auto no-repeat,
+      url("../img/star.png") 73% 74% / clamp(48px, 6vw, 92px) auto no-repeat,
+      url("../img/star-2.png") 92% 55% / clamp(26px, 3vw, 52px) auto no-repeat,
+      url("../img/confetti.png") left -28px top 4vh / clamp(155px, 22vw, 340px) auto no-repeat,
+      url("../img/confett2.png") right -40px top 19vh / clamp(170px, 25vw, 360px) auto no-repeat,
+      url("../img/confett2.png") left -46px top 48vh / clamp(118px, 16vw, 230px) auto no-repeat,
+      url("../img/confetti.png") right 10vw bottom -3vh / clamp(120px, 16vw, 240px) auto no-repeat,
+      url("../img/tree.png") left 4vw bottom -8vh / clamp(170px, 24vw, 360px) auto no-repeat,
+      url("../img/tree.png") right -5vw bottom -13vh / clamp(140px, 19vw, 290px) auto no-repeat;
+    filter: blur(9px);
+    opacity: 0.5;
+    pointer-events: none;
+    content: "";
+  }
+}
+
 .quiz {
   --scene-width: 360px;
   --scene-height: 640px;
