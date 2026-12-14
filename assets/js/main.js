@@ -78,13 +78,8 @@ for (const carousel of quiz.querySelectorAll(".carousel")) {
   });
 }
 
-const instagramLink = resultScene.querySelector('[data-share="instagram"]');
-const mobileInstagramShare = Boolean(navigator.share) && (
-  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
-);
+const shareButtons = resultScene.querySelectorAll("[data-share]");
 const shareCompanions = { KEL: "keluarga", TEM: "bestie", SOL: "solotrip" };
-let instagramPayload;
 
 function appendPlacePhoto(container, place) {
   if (!place.image) return;
@@ -135,7 +130,9 @@ function showArticles(cityArticles) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.className = "result-article";
-    link.href = place.article;
+    const articleUrl = new URL(place.article, document.baseURI);
+    articleUrl.searchParams.set("source", "onetwotrip");
+    link.href = articleUrl.href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     appendPlacePhoto(link, place);
@@ -184,47 +181,50 @@ function renderResult() {
   document.getElementById("result-articles-title").textContent = `Cari tahu tentang ${city} lebih lanjut`;
 
   const destinationImage = resultScene.querySelector(".result-header__destination");
-  destinationImage.src = `assets/img/result-${city.toLowerCase()}.png`;
+  destinationImage.src = selectedDestination.dataset.resultImage || `assets/img/result-${city.toLowerCase()}.png`;
   showRecommendations(places);
   showArticles(cityArticles);
-  configureSharing(city, companion, title);
+  configureSharing(city, companion);
 }
 
-function configureSharing(city, companion, title) {
-  const shareName = `${city.toLowerCase()}-${shareCompanions[companion]}`;
-  const pageUrl = location.protocol === "file:"
-    ? "" : new URL(`share/${shareName}.html`, location.href).href;
-  const shareMessage = pageUrl ? `${title} ${pageUrl}` : title;
-  resultScene.querySelector('[data-share="whatsapp"]').href =
-    `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
-  resultScene.querySelector('[data-share="x"]').href =
-    `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareMessage)}`;
-  const facebook = resultScene.querySelector('[data-share="facebook"]');
-  if (pageUrl) {
-    facebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
+function configureSharing(city, companion) {
+  const name = city.toLowerCase() + "-" + shareCompanions[companion];
+  for (const button of shareButtons) {
+    const suffix = button.dataset.share === "instagram" ? "-story.jpg" : ".jpg";
+    prepareShareButton(button, name + suffix);
   }
-  if (!mobileInstagramShare) return;
-  const payload = { text: shareMessage };
-  instagramPayload = payload;
-  if (!navigator.canShare || location.protocol === "file:") return;
+}
 
-  const filename = shareName + "-story.jpg";
-  fetch("assets/img/share-img/" + filename).then(async response => {
-    if (!response.ok) return;
-    const file = new File([await response.blob()], filename, { type: "image/jpeg" });
-    if (navigator.canShare({ files: [file] })) {
-      delete payload.text;
-      payload.files = [file];
+async function prepareShareButton(button, filename) {
+  const url = "assets/img/share-img/" + filename;
+  button.dataset.filename = filename;
+  button.disabled = true;
+  let file;
+  if (navigator.share && navigator.canShare && location.protocol !== "file:") {
+    try {
+      const response = await fetch(url);
+      if (response.ok) {
+        const candidate = new File([await response.blob()], filename, { type: "image/jpeg" });
+        if (navigator.canShare({ files: [candidate] })) file = candidate;
+      }
+    } catch {
+      // The image can still be downloaded.
     }
-  }).catch(() => { /* The result text can still be shared. */ });
-}
-
-instagramLink.addEventListener("click", async event => {
-  if (!mobileInstagramShare || !instagramPayload) return;
-  event.preventDefault();
-  try {
-    await navigator.share(instagramPayload);
-  } catch (error) {
-    if (error.name !== "AbortError") location.assign(instagramLink.href);
   }
-});
+  if (button.dataset.filename !== filename) return;
+  button.onclick = async () => {
+    if (file) {
+      try {
+        await navigator.share({ files: [file] });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+    const download = document.createElement("a");
+    download.href = url;
+    download.download = filename;
+    download.click();
+  };
+  button.disabled = false;
+}
