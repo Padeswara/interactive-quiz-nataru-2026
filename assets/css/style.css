@@ -656,56 +656,6 @@ body {
   display: block;
 }
 
-.result-share__instagram {
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-#instagram-share {
-  width: min(290px, 90vw);
-  margin: auto;
-  padding: 20px;
-  border: 0;
-  border-radius: 16px;
-  background: #fffdd8;
-  color: #152e7b;
-  line-height: 1.4;
-  text-align: center;
-}
-
-#instagram-share::backdrop {
-  background: rgb(12 24 55 / 60%);
-}
-
-.instagram-options {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-
-#instagram-share button {
-  padding: 8px 12px;
-  border: 1px solid currentColor;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.instagram-manual:not([hidden]) {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.instagram-manual textarea {
-  min-height: 5em;
-  font: inherit;
-}
-
 .result-articles {
   width: min(270px, calc(100% - 24px));
   margin: 45px auto 0;
@@ -741,7 +691,6 @@ a.result-article {
   text-decoration: none;
 }
 
-.result-article:hover h4,
 .result-article:focus-visible h4 {
   text-decoration: underline;
 }

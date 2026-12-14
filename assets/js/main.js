@@ -3,6 +3,9 @@ const quizStyle = getComputedStyle(quiz);
 const sceneWidth = parseFloat(quizStyle.getPropertyValue("--scene-width"));
 const sceneHeight = parseFloat(quizStyle.getPropertyValue("--scene-height"));
 const resultScene = document.getElementById("result-scene");
+const backsound = document.getElementById("backsound");
+const buttonClickSound = document.getElementById("button-click-sound");
+backsound.volume = 0.3;
 let selectedDestination;
 
 function fitSceneToViewport() {
@@ -24,10 +27,18 @@ function showScene(currentScene, nextSceneId) {
   document.getElementById(nextScene.getAttribute("aria-labelledby")).focus({ preventScroll: true });
 }
 
+function playButtonClick() {
+  buttonClickSound.currentTime = 0;
+  buttonClickSound.play().catch(() => {});
+}
+
 quiz.addEventListener("click", (event) => {
+  if (event.target.closest("button:not(:disabled)")) playButtonClick();
+
   const trigger = event.target.closest("[data-open-scene]");
   if (!trigger) return;
 
+  if (trigger.hasAttribute("data-start-backsound")) backsound.play().catch(() => {});
   showScene(trigger.closest(".quiz-scene"), trigger.getAttribute("aria-controls"));
 });
 
@@ -39,6 +50,7 @@ quiz.addEventListener("change", (event) => {
 
   const scene = answer.closest(".quiz-scene[data-next-scene]");
   if (!scene || scene.hidden) return;
+  playButtonClick();
 
   window.clearTimeout(pendingSceneChange);
   pendingSceneChange = window.setTimeout(() => showScene(scene, scene.dataset.nextScene), 200);
@@ -66,12 +78,13 @@ for (const carousel of quiz.querySelectorAll(".carousel")) {
   });
 }
 
-const instagramDialog = document.getElementById("instagram-share");
-const instagramHint = instagramDialog.querySelector('[role="status"]');
-const instagramManual = instagramDialog.querySelector(".instagram-manual");
-const instagramDownload = instagramDialog.querySelector(".instagram-download");
-let instagramFile;
-let shareMessage = "";
+const instagramLink = resultScene.querySelector('[data-share="instagram"]');
+const mobileInstagramShare = Boolean(navigator.share) && (
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+);
+const shareCompanions = { KEL: "keluarga", TEM: "bestie", SOL: "solotrip" };
+let instagramPayload;
 
 function appendPlacePhoto(container, place) {
   if (!place.image) return;
@@ -159,10 +172,11 @@ function getQuizResult({ city, cityCode, companion, preference, budget }) {
 function renderResult() {
   const city = selectedDestination.alt;
   const answerCode = name => quiz.querySelector(`input[name="travel-${name}"]:checked`).dataset.code;
+  const companion = answerCode("companion");
   const { title, places, cityArticles } = getQuizResult({
     city,
     cityCode: selectedDestination.dataset.code,
-    companion: answerCode("companion"),
+    companion,
     preference: answerCode("preference"),
     budget: answerCode("budget"),
   });
@@ -173,9 +187,14 @@ function renderResult() {
   destinationImage.src = `assets/img/result-${city.toLowerCase()}.png`;
   showRecommendations(places);
   showArticles(cityArticles);
+  configureSharing(city, companion, title);
+}
 
-  const pageUrl = location.protocol === "file:" ? "" : location.href;
-  shareMessage = pageUrl ? `${title} ${pageUrl}` : title;
+function configureSharing(city, companion, title) {
+  const shareName = `${city.toLowerCase()}-${shareCompanions[companion]}`;
+  const pageUrl = location.protocol === "file:"
+    ? "" : new URL(`share/${shareName}.html`, location.href).href;
+  const shareMessage = pageUrl ? `${title} ${pageUrl}` : title;
   resultScene.querySelector('[data-share="whatsapp"]').href =
     `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
   resultScene.querySelector('[data-share="x"]').href =
@@ -184,45 +203,28 @@ function renderResult() {
   if (pageUrl) {
     facebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
   }
-  instagramFile = undefined;
-  instagramDownload.href = destinationImage.src;
-  instagramDownload.download = `liburan-${city.toLowerCase()}.png`;
-  if (navigator.canShare && location.protocol !== "file:") {
-    fetch(destinationImage.src).then(async response => {
-      if (response.ok && instagramDownload.href === response.url) {
-        instagramFile = new File([await response.blob()], instagramDownload.download, { type: "image/png" });
-      }
-    }).catch(() => { /* The original image remains available for download. */ });
-  }
+  if (!mobileInstagramShare) return;
+  const payload = { text: shareMessage };
+  instagramPayload = payload;
+  if (!navigator.canShare || location.protocol === "file:") return;
+
+  const filename = shareName + "-story.jpg";
+  fetch("assets/img/share-img/" + filename).then(async response => {
+    if (!response.ok) return;
+    const file = new File([await response.blob()], filename, { type: "image/jpeg" });
+    if (navigator.canShare({ files: [file] })) {
+      delete payload.text;
+      payload.files = [file];
+    }
+  }).catch(() => { /* The result text can still be shared. */ });
 }
 
-resultScene.querySelector(".result-share__instagram").addEventListener("click", () => {
-  instagramHint.textContent = "Pilih tujuan berbagi.";
-  instagramManual.hidden = true;
-  instagramDialog.showModal();
-});
-
-instagramDialog.querySelector(".instagram-options").addEventListener("click", async event => {
-  const mode = event.target.closest("[data-instagram]")?.dataset.instagram;
-  if (!mode) return;
-  const isDM = mode === "DM";
-  const message = instagramManual.querySelector("textarea");
-  message.hidden = !isDM;
-  message.value = shareMessage;
-  instagramDownload.hidden = isDM;
-  instagramManual.querySelector(".instagram-open").href = isDM
-    ? "https://www.instagram.com/direct/inbox/" : "https://www.instagram.com/";
-  instagramManual.hidden = false;
-  instagramHint.textContent = isDM
-    ? "Salin pesan lalu tempel di percakapan Instagram."
-    : `Unduh gambar lalu pilih dari galeri saat membuat ${mode}.`;
-  const payload = isDM ? { text: shareMessage } : instagramFile && { files: [instagramFile] };
-  if (!payload || !navigator.share || !navigator.canShare?.(payload)) return;
+instagramLink.addEventListener("click", async event => {
+  if (!mobileInstagramShare || !instagramPayload) return;
+  event.preventDefault();
   try {
-    await navigator.share(payload);
-    instagramDialog.close();
+    await navigator.share(instagramPayload);
   } catch (error) {
-    if (error.name === "AbortError") return;
-    instagramHint.textContent += " Menu berbagi perangkat tidak tersedia.";
+    if (error.name !== "AbortError") location.assign(instagramLink.href);
   }
 });

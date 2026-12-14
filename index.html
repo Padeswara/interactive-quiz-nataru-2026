@@ -17,7 +17,7 @@
         <img src="assets/img/one-two-trip-logo.png" alt="One Two Trip!">
       </h1>
       <p class="scene-description">Pilih Tujuan,<br>Wujudkan Liburan!</p>
-      <button class="button" type="button" aria-controls="destination-scene" data-open-scene>
+      <button class="button" type="button" aria-controls="destination-scene" data-open-scene data-start-backsound>
         Liburan di sini!
       </button>
     </article>
@@ -196,25 +196,10 @@
               <a data-share="facebook" aria-label="Bagikan lewat Facebook" target="_blank" rel="noopener noreferrer">
                 <img src="assets/img/facebook.svg" alt="">
               </a>
-              <button class="result-share__instagram" type="button" aria-label="Bagikan ke Instagram" aria-haspopup="dialog" aria-controls="instagram-share">
+              <a data-share="instagram" href="https://www.instagram.com/" aria-label="Bagikan ke Instagram" target="_blank" rel="noopener noreferrer">
                 <img src="assets/img/instagram.svg" alt="">
-              </button>
+              </a>
             </div>
-            <dialog id="instagram-share" aria-labelledby="instagram-share-title">
-              <h3 id="instagram-share-title">Bagikan ke Instagram</h3>
-              <div class="instagram-options" role="group" aria-label="Tujuan berbagi">
-                <button type="button" data-instagram="Story">Story</button>
-                <button type="button" data-instagram="Post">Post</button>
-                <button type="button" data-instagram="DM">DM</button>
-              </div>
-              <p role="status">Pilih tujuan berbagi.</p>
-              <div class="instagram-manual" hidden>
-                <a class="instagram-download" download>Unduh gambar destinasi</a>
-                <textarea aria-label="Pesan untuk DM" readonly hidden></textarea>
-                <a class="instagram-open" target="_blank" rel="noopener noreferrer">Buka Instagram</a>
-              </div>
-              <form method="dialog"><button>Tutup</button></form>
-            </dialog>
           </section>
 
           <section class="result-articles" aria-labelledby="result-articles-title">
@@ -225,5 +210,7 @@
       </div>
     </article>
   </main>
+  <audio id="backsound" src="assets/audio/backsound.mp3" preload="none" loop></audio>
+  <audio id="button-click-sound" src="assets/audio/button-click.mp3" preload="auto"></audio>
 </body>
 </html>
