@@ -184,35 +184,20 @@ function renderResult() {
   destinationImage.src = selectedDestination.dataset.resultImage || `assets/img/result-${city.toLowerCase()}.png`;
   showRecommendations(places);
   showArticles(cityArticles);
-  configureSharing(city, companion);
+  configureSharing(city, companion, title);
 }
 
-function getShareCaption(city, companion) {
-  // Copy sementara untuk hasil kuis.
-  const copy = {
-    KEL: {
-      title: `Liburan ke ${city} bareng keluarga!`,
-      description: `Aku mau ajak keluarga jalan-jalan ke ${city}. Kalau kamu, mau liburan ke mana?`,
-    },
-    TEM: {
-      title: `Liburan ke ${city} bareng bestie!`,
-      description: `Saatnya ajak bestie ke ${city} biar rencana di grup chat jadi kenyataan. Siapa yang mau ikut?`,
-    },
-    SOL: {
-      title: `Solo trip ke ${city}!`,
-      description: `Aku mau menjelajahi ${city} sesuka hati, dari pagi sampai malam. Kamu mau coba solo trip ke mana?`,
-    },
-  };
-  const { title, description } = copy[companion];
+function getShareCaption(title) {
+  const description = "Aku sudah menemukan rencana liburanku. Sekarang giliran kamu, yuk cobain juga!";
   const landingUrl = new URL(location.href);
   landingUrl.search = "";
   landingUrl.hash = "";
   return [title, description, landingUrl.href].join("\n\n");
 }
 
-function configureSharing(city, companion) {
+function configureSharing(city, companion, title) {
   const name = city.toLowerCase() + "-" + shareCompanions[companion];
-  const caption = getShareCaption(city, companion);
+  const caption = getShareCaption(title);
   for (const button of shareButtons) {
     const isInstagram = button.dataset.share === "instagram";
     const suffix = isInstagram ? "-story.jpg" : ".jpg";
