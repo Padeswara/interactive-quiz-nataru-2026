@@ -79,7 +79,6 @@ for (const carousel of quiz.querySelectorAll(".carousel")) {
 }
 
 const shareButtons = resultScene.querySelectorAll("[data-share]");
-const shareCompanions = { KEL: "keluarga", TEM: "bestie", SOL: "solotrip" };
 
 function appendPlacePhoto(container, place) {
   if (!place.image) return;
@@ -153,55 +152,42 @@ function showArticles(cityArticles) {
 }
 
 function getQuizResult({ city, cityCode, companion, preference, budget }) {
-  const titles = {
-    KEL: `Luangkan waktu dan ajak keluargamu liburan ke ${city}!`,
-    TEM: `Ubah wacana di grup chat jadi trip bareng bestie ke ${city}!`,
-    SOL: `Habiskan jatah cutimu untuk self-reward ke ${city}!`,
-  };
+  const shareDetails = getShareDetails(city, sharePartners[companion], document.baseURI);
   const key = [cityCode, companion, preference, budget].join("-");
   const places = (recommendationRanking[key] || []).map(id => destinations[id]);
   const cityArticles = Object.entries(destinations)
     .filter(([id, place]) => id.startsWith(cityCode + "-") && place.article)
     .map(([, place]) => place);
-  return { title: titles[companion], places, cityArticles };
+  return { shareDetails, places, cityArticles };
 }
 
 function renderResult() {
   const city = selectedDestination.alt;
   const answerCode = name => quiz.querySelector(`input[name="travel-${name}"]:checked`).dataset.code;
   const companion = answerCode("companion");
-  const { title, places, cityArticles } = getQuizResult({
+  const { shareDetails, places, cityArticles } = getQuizResult({
     city,
     cityCode: selectedDestination.dataset.code,
     companion,
     preference: answerCode("preference"),
     budget: answerCode("budget"),
   });
-  document.getElementById("result-title").textContent = title;
+  document.getElementById("result-title").textContent = shareDetails.title;
   document.getElementById("result-articles-title").textContent = `Cari tahu tentang ${city} lebih lanjut`;
 
   const destinationImage = resultScene.querySelector(".result-header__destination");
   destinationImage.src = selectedDestination.dataset.resultImage || `assets/img/result-${city.toLowerCase()}.png`;
   showRecommendations(places);
   showArticles(cityArticles);
-  configureSharing(city, companion, title);
+  configureSharing(shareDetails);
 }
 
-function getShareCaption(title) {
-  const description = "Aku sudah menemukan rencana liburanku. Sekarang giliran kamu, yuk cobain juga!";
-  const landingUrl = new URL(location.href);
-  landingUrl.search = "";
-  landingUrl.hash = "";
-  return [title, description, landingUrl.href].join("\n\n");
-}
-
-function configureSharing(city, companion, title) {
-  const name = city.toLowerCase() + "-" + shareCompanions[companion];
-  const caption = getShareCaption(title);
+function configureSharing({ title, description, filename, url }) {
+  const caption = [title, description, url].filter(Boolean).join("\n\n");
   for (const button of shareButtons) {
-    const isInstagram = button.dataset.share === "instagram";
-    const suffix = isInstagram ? "-story.jpg" : ".jpg";
-    prepareShareButton(button, name + suffix, caption);
+    const image = button.dataset.share === "instagram"
+      ? filename.replace(".jpg", "-story.jpg") : filename;
+    prepareShareButton(button, image, caption);
   }
 }
 
