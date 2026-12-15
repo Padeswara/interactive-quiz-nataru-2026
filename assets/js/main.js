@@ -187,15 +187,40 @@ function renderResult() {
   configureSharing(city, companion);
 }
 
+function getShareCaption(city, companion) {
+  // Copy sementara untuk hasil kuis.
+  const copy = {
+    KEL: {
+      title: `Liburan ke ${city} bareng keluarga!`,
+      description: `Aku mau ajak keluarga jalan-jalan ke ${city}. Kalau kamu, mau liburan ke mana?`,
+    },
+    TEM: {
+      title: `Liburan ke ${city} bareng bestie!`,
+      description: `Saatnya ajak bestie ke ${city} biar rencana di grup chat jadi kenyataan. Siapa yang mau ikut?`,
+    },
+    SOL: {
+      title: `Solo trip ke ${city}!`,
+      description: `Aku mau menjelajahi ${city} sesuka hati, dari pagi sampai malam. Kamu mau coba solo trip ke mana?`,
+    },
+  };
+  const { title, description } = copy[companion];
+  const landingUrl = new URL(location.href);
+  landingUrl.search = "";
+  landingUrl.hash = "";
+  return [title, description, landingUrl.href].join("\n\n");
+}
+
 function configureSharing(city, companion) {
   const name = city.toLowerCase() + "-" + shareCompanions[companion];
+  const caption = getShareCaption(city, companion);
   for (const button of shareButtons) {
-    const suffix = button.dataset.share === "instagram" ? "-story.jpg" : ".jpg";
-    prepareShareButton(button, name + suffix);
+    const isInstagram = button.dataset.share === "instagram";
+    const suffix = isInstagram ? "-story.jpg" : ".jpg";
+    prepareShareButton(button, name + suffix, isInstagram ? "" : caption);
   }
 }
 
-async function prepareShareButton(button, filename) {
+async function prepareShareButton(button, filename, caption) {
   const url = "assets/img/share-img/" + filename;
   button.dataset.filename = filename;
   button.disabled = true;
@@ -215,7 +240,11 @@ async function prepareShareButton(button, filename) {
   button.onclick = async () => {
     if (file) {
       try {
-        await navigator.share({ files: [file] });
+        const payload = { files: [file] };
+        if (caption && navigator.canShare({ ...payload, text: caption })) {
+          payload.text = caption;
+        }
+        await navigator.share(payload);
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
