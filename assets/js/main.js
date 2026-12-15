@@ -201,7 +201,7 @@ function configureSharing(city, companion, title) {
   for (const button of shareButtons) {
     const isInstagram = button.dataset.share === "instagram";
     const suffix = isInstagram ? "-story.jpg" : ".jpg";
-    prepareShareButton(button, name + suffix, isInstagram ? "" : caption);
+    prepareShareButton(button, name + suffix, caption);
   }
 }
 
@@ -226,7 +226,7 @@ async function prepareShareButton(button, filename, caption) {
     if (file) {
       try {
         const payload = { files: [file] };
-        if (caption && navigator.canShare({ ...payload, text: caption })) {
+        if (navigator.canShare({ ...payload, text: caption })) {
           payload.text = caption;
         }
         await navigator.share(payload);
